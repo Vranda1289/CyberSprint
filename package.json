@@ -5,8 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:all": "node scripts/dev.js",
     "build": "vite build",
     "preview": "vite preview",
+    "server": "node server/src/server.js",
+    "server:dev": "node --watch server/src/server.js",
     "test": "vitest run",
     "test:watch": "vitest"
   },
@@ -15,10 +18,13 @@
     "@fontsource/orbitron": "^5.1.1",
     "@fontsource/rajdhani": "^5.1.1",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "socket.io-client": "^4.8.4"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
+    "express": "^5.3.0",
+    "socket.io": "^4.8.4",
     "vite": "^5.4.11",
     "vitest": "^2.1.8"
   }

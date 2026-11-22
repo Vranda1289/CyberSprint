@@ -1,11 +1,16 @@
 import React from 'react';
 import { DifficultySelector } from './DifficultySelector.jsx';
 import { RacingCar } from './RacingCar.jsx';
+import { PlayWithFriendsSection } from './multiplayer/PlayWithFriendsSection.jsx';
 
 export function StartScreen({
   difficulty,
   onSelectDifficulty,
   onStartRace,
+  onCreateRoomClick,
+  onJoinRoomClick,
+  connectionStatus,
+  onRetryConnection,
 }) {
   return (
     <div className="start-screen-container">
@@ -39,10 +44,10 @@ export function StartScreen({
         </div>
       </div>
 
-      {/* Main Configuration Card */}
+      {/* Main Configuration Card (Single Player AI Racing) */}
       <div className="start-config-card">
         <div className="difficulty-selection-section">
-          <div className="section-label">SELECT DIFFICULTY TIER</div>
+          <div className="section-label">SELECT DIFFICULTY TIER (SINGLE PLAYER)</div>
           <DifficultySelector
             selected={difficulty}
             onSelect={onSelectDifficulty}
@@ -75,6 +80,14 @@ export function StartScreen({
           </div>
         )}
       </div>
+
+      {/* Play With Friends Section (Multiplayer) */}
+      <PlayWithFriendsSection
+        onCreateRoomClick={onCreateRoomClick}
+        onJoinRoomClick={onJoinRoomClick}
+        connectionStatus={connectionStatus}
+        onRetryConnection={onRetryConnection}
+      />
     </div>
   );
 }
