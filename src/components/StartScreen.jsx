@@ -55,7 +55,7 @@ export function StartScreen({
         </div>
 
         <div className="how-it-works">
-          <h3>PROTOCOL BRIEFING:</h3>
+          <h2>PROTOCOL BRIEFING:</h2>
           <ul>
             <li>Type accurately to accelerate your hovercar down the shared track.</li>
             <li>Typing errors engage dampeners: mistakes must be cleared with <strong>Backspace</strong>.</li>

@@ -211,6 +211,7 @@
   clip-path: var(--clip-corner-sm);
 }
 
+.how-it-works h2,
 .how-it-works h3 {
   font-size: 0.9rem;
   letter-spacing: 0.1em;

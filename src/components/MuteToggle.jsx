@@ -15,7 +15,8 @@ export function MuteToggle() {
       type="button"
       className="mute-toggle-btn"
       onClick={handleToggle}
-      aria-label={muted ? 'Unmute Audio' : 'Mute Audio'}
+      aria-pressed={muted}
+      aria-label={muted ? 'Muted, click to unmute audio' : 'Audio on, click to mute'}
       title={muted ? 'Unmute audio' : 'Mute audio'}
     >
       <span className="mute-icon" aria-hidden="true">
