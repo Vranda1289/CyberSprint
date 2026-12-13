@@ -121,10 +121,11 @@ describe('RoomManager Unit Tests (In-Memory Logic)', () => {
     expect(startFail2.success).toBe(false);
     expect(startFail2.error).toMatch(/only the room host/i);
 
-    // Host starts successfully
+    // Host starts successfully (enters countdown)
     const startOk = manager.startRace('s1', code);
     expect(startOk.success).toBe(true);
-    expect(startOk.room.status).toBe('in-progress');
+    expect(startOk.room.status).toBe('countdown');
+    expect(startOk.passage?.text).toBeTruthy();
 
     // Cannot start again once in-progress
     const startFail3 = manager.startRace('s1', code);

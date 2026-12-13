@@ -12,6 +12,8 @@ import { MuteToggle } from './components/MuteToggle.jsx';
 import { CreateRoomModal } from './components/multiplayer/CreateRoomModal.jsx';
 import { JoinRoomModal } from './components/multiplayer/JoinRoomModal.jsx';
 import { WaitingLobby } from './components/multiplayer/WaitingLobby.jsx';
+import { MultiplayerRaceScreen } from './components/multiplayer/MultiplayerRaceScreen.jsx';
+import { MultiplayerResultsScreen } from './components/multiplayer/MultiplayerResultsScreen.jsx';
 import {
   playCountdownBeep,
   playErrorSound,
@@ -103,7 +105,7 @@ export default function App() {
     }
   }, [phase, countdownValue]);
 
-  // Audio: race finish sound
+  // Audio: race finish sound (Single-player)
   useEffect(() => {
     if (phase === 'results') {
       if (hudSnapshot.playerRank === 1) {
@@ -113,6 +115,18 @@ export default function App() {
       }
     }
   }, [phase, hudSnapshot.playerRank]);
+
+  // Audio: multiplayer race finish sound
+  useEffect(() => {
+    if (multiplayer.room && multiplayer.roomPhase === 'finished' && multiplayer.raceResults) {
+      const winnerId = multiplayer.raceResults.winner?.id;
+      if (winnerId && winnerId === multiplayer.myPlayer?.id) {
+        playWinSound();
+      } else {
+        playDefeatSound();
+      }
+    }
+  }, [multiplayer.room, multiplayer.roomPhase, multiplayer.raceResults, multiplayer.myPlayer?.id]);
 
   // Reset typing state on new race or restart
   const handleStartRace = () => {
@@ -161,16 +175,50 @@ export default function App() {
       {/* Main Game Routing */}
       <main className="app-main-content">
         {multiplayer.room ? (
-          <WaitingLobby
-            room={multiplayer.room}
-            myPlayer={multiplayer.myPlayer}
-            isHost={multiplayer.isHost}
-            connectionStatus={multiplayer.connectionStatus}
-            error={multiplayer.error}
-            isRaceStarting={multiplayer.isRaceStarting}
-            onStartRace={multiplayer.startRace}
-            onLeaveRoom={multiplayer.leaveRoom}
-          />
+          <>
+            {multiplayer.roomPhase === 'waiting' && (
+              <WaitingLobby
+                room={multiplayer.room}
+                myPlayer={multiplayer.myPlayer}
+                isHost={multiplayer.isHost}
+                connectionStatus={multiplayer.connectionStatus}
+                error={multiplayer.error}
+                notice={multiplayer.notice}
+                isRaceStarting={multiplayer.isRaceStarting}
+                onStartRace={multiplayer.startRace}
+                onLeaveRoom={multiplayer.leaveRoom}
+              />
+            )}
+
+            {(multiplayer.roomPhase === 'countdown' || multiplayer.roomPhase === 'racing') && (
+              <MultiplayerRaceScreen
+                room={multiplayer.room}
+                myPlayer={multiplayer.myPlayer}
+                roomPhase={multiplayer.roomPhase}
+                countdownValue={multiplayer.countdownValue}
+                passage={multiplayer.passage}
+                racers={multiplayer.racers}
+                raceStartedAtLocal={multiplayer.raceStartedAtLocal}
+                connectionStatus={multiplayer.connectionStatus}
+                notice={multiplayer.notice}
+                error={multiplayer.error}
+                onSendProgress={multiplayer.sendTypingProgress}
+                onLeaveRoom={multiplayer.leaveRoom}
+              />
+            )}
+
+            {multiplayer.roomPhase === 'finished' && (
+              <MultiplayerResultsScreen
+                room={multiplayer.room}
+                myPlayer={multiplayer.myPlayer}
+                isHost={multiplayer.isHost}
+                raceResults={multiplayer.raceResults}
+                error={multiplayer.error}
+                onPlayAgain={multiplayer.playAgain}
+                onLeaveRoom={multiplayer.leaveRoom}
+              />
+            )}
+          </>
         ) : (
           <>
             {phase === 'start' && (

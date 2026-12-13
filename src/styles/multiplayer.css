@@ -811,6 +811,184 @@
   box-shadow: none;
 }
 
+/* ========================================================= */
+/* Phase 2: Multiplayer Race & Results Styles */
+/* ========================================================= */
+
+.mp-race-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.mp-race-room-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mp-room-pill {
+  font-family: var(--font-code);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--color-cyan);
+  background: rgba(25, 230, 255, 0.1);
+  border: 1px solid rgba(25, 230, 255, 0.35);
+  padding: 5px 12px;
+  clip-path: var(--clip-corner-sm);
+}
+
+.mp-link-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  padding: 5px 10px;
+  background: rgba(10, 16, 32, 0.8);
+  border: 1px solid var(--color-grid-line);
+  clip-path: var(--clip-corner-sm);
+  color: var(--color-correct);
+}
+
+.mp-link-badge.status-error,
+.mp-link-badge.status-disconnected {
+  color: var(--color-error);
+  border-color: rgba(255, 59, 92, 0.45);
+}
+
+.mp-leave-race-btn {
+  background: var(--color-navy);
+  border: 1px solid var(--color-grid-line);
+  color: var(--color-muted);
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  padding: 6px 14px;
+  clip-path: var(--clip-corner-sm);
+}
+
+.mp-leave-race-btn:hover {
+  border-color: var(--color-crimson);
+  color: var(--color-crimson);
+  background: rgba(255, 59, 92, 0.1);
+}
+
+/* Multiplayer Track Lanes */
+.mp-lane-info-bar {
+  width: 170px;
+}
+
+.mp-racer-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 82px;
+}
+
+.mp-car-slider {
+  transition: transform 110ms linear;
+}
+
+.mp-race-lane.is-disconnected-lane {
+  opacity: 0.55;
+}
+
+.mp-offline-pill {
+  font-family: var(--font-code);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-error);
+  background: rgba(255, 59, 92, 0.18);
+  border: 1px solid rgba(255, 59, 92, 0.4);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.mp-lane-telemetry {
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 4;
+  pointer-events: none;
+  background: rgba(5, 7, 13, 0.75);
+  border: 1px solid rgba(34, 52, 90, 0.7);
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+.mp-lane-wpm {
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  color: var(--color-muted);
+}
+
+.mp-lane-pct {
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-cyan);
+}
+
+.mp-lane-pct.is-done {
+  color: var(--color-correct);
+}
+
+/* Race Completion Waiting Banner */
+.mp-finished-waiting-card {
+  background: rgba(15, 24, 48, 0.9);
+  border: 1px solid var(--color-correct);
+  box-shadow: 0 0 20px rgba(77, 255, 176, 0.25);
+  clip-path: var(--clip-corner-sm);
+  padding: var(--space-md) var(--space-lg);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mp-finished-badge {
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  color: var(--color-correct);
+  font-weight: 700;
+}
+
+.mp-finished-title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.mp-finished-subtitle {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+/* Multiplayer Results Leaderboard Enhancements */
+.row-accuracy {
+  width: 70px;
+  text-align: right;
+  font-size: 0.9rem;
+}
+
+.mp-results-footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .friends-action-cards {
@@ -835,5 +1013,52 @@
   .start-multiplayer-race-btn {
     width: 100%;
     justify-content: center;
+  }
+
+  .mp-lane-info-bar {
+    width: 118px;
+    padding: 0 6px;
+    gap: 4px;
+  }
+
+  .mp-racer-name {
+    max-width: 56px;
+    font-size: 0.72rem;
+  }
+
+  .mp-lane-telemetry {
+    right: 16px;
+    padding: 1px 5px;
+    gap: 5px;
+  }
+
+  .mp-lane-wpm {
+    display: none;
+  }
+
+  .mp-hud-chips {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .mp-leaderboard-row {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .mp-leaderboard-row .row-car-preview {
+    display: none;
+  }
+
+  .mp-leaderboard-row .row-accuracy {
+    width: auto;
+  }
+
+  .mp-leaderboard-row .row-speed,
+  .mp-leaderboard-row .row-time {
+    width: auto;
+    font-size: 0.85rem;
   }
 }

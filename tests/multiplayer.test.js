@@ -213,10 +213,12 @@ describe('CyberSprint Phase 1 Multiplayer System', () => {
 
     const hostStartRes = await new Promise((res) => host.emit('start-race', { roomCode: code }, res));
     expect(hostStartRes.success).toBe(true);
-    expect(hostStartRes.room.status).toBe('in-progress');
+    expect(hostStartRes.room.status).toBe('countdown');
+    expect(hostStartRes.passage?.text).toBeTruthy();
 
     const raceStartEvent = await guestRaceStartingPromise;
     expect(raceStartEvent.roomCode).toBe(code);
+    expect(raceStartEvent.passage.text).toBe(hostStartRes.passage.text);
 
     host.disconnect();
     guest.disconnect();

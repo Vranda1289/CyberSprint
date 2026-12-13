@@ -6,6 +6,7 @@ export function WaitingLobby({
   isHost,
   connectionStatus,
   error,
+  notice,
   isRaceStarting,
   onStartRace,
   onLeaveRoom,
@@ -18,14 +19,13 @@ export function WaitingLobby({
   const maxPlayers = room.maxPlayers || 5;
   const minPlayers = room.minPlayers || 2;
   const playerCount = players.length;
-  const canStart = isHost && playerCount >= minPlayers && !isRaceStarting;
+  const canStart = isHost && playerCount >= minPlayers && !isRaceStarting && room.status === 'waiting';
 
   const handleCopyCode = async () => {
     try {
       if (navigator?.clipboard?.writeText) {
         await navigator.clipboard.writeText(room.code);
       } else {
-        // Fallback for older browsers
         const textarea = document.createElement('textarea');
         textarea.value = room.code;
         document.body.appendChild(textarea);
@@ -40,7 +40,6 @@ export function WaitingLobby({
     }
   };
 
-  // Generate slots up to maxPlayers
   const emptySlotsCount = Math.max(0, maxPlayers - playerCount);
   const emptySlots = Array.from({ length: emptySlotsCount }, (_, i) => i + playerCount + 1);
 
@@ -74,18 +73,26 @@ export function WaitingLobby({
           <div className="stat-box">
             <span className="lobby-label">SERVER LINK</span>
             <div className="connection-indicator">
-              <span className="pulse-dot" />
+              <span className={`pulse-dot dot-${connectionStatus}`} />
               <span>{connectionStatus.toUpperCase()}</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Race Starting Banner if Host triggered start */}
+      {/* Launching banner during brief transition */}
       {isRaceStarting && (
         <div className="lobby-status-banner launching" role="status">
           <span>🚀</span>
-          <span>RACE START SEQUENCE INITIATED! Host launched the race. (Phase 2 Ready)</span>
+          <span>SYNCHRONIZING GRID... LAUNCHING RACE SEQUENCE!</span>
+        </div>
+      )}
+
+      {/* Informational Notice */}
+      {notice && (
+        <div className="lobby-status-banner warning" role="status">
+          <span>ℹ</span>
+          <span>{notice}</span>
         </div>
       )}
 
@@ -142,7 +149,6 @@ export function WaitingLobby({
             );
           })}
 
-          {/* Empty Slot Placeholders */}
           {emptySlots.map((slotNum) => (
             <div key={`empty-${slotNum}`} className="player-slot-card is-empty">
               <div className="empty-slot-content">
@@ -156,7 +162,6 @@ export function WaitingLobby({
 
       {/* Lobby Footer & Controls */}
       <div className="lobby-footer">
-        {/* Dynamic status message based on host/player status */}
         {isHost ? (
           playerCount < minPlayers ? (
             <div className="lobby-status-banner warning">
@@ -182,7 +187,6 @@ export function WaitingLobby({
           </div>
         )}
 
-        {/* Action Buttons */}
         <div className="lobby-control-buttons">
           <button
             type="button"
@@ -204,7 +208,7 @@ export function WaitingLobby({
                   : 'Launch the multiplayer race'
               }
             >
-              <span>START RACE</span>
+              <span>{isRaceStarting ? 'LAUNCHING...' : 'START RACE'}</span>
               <span>▶</span>
             </button>
           )}

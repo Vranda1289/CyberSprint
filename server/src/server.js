@@ -75,8 +75,8 @@ app.get('/', (req, res) => {
   res.json({
     name: 'CyberSprint Multiplayer Server',
     status: 'ONLINE',
-    version: '1.0.0',
-    phase: 'Phase 1 - Multiplayer Rooms',
+    version: '2.0.0',
+    phase: 'Phase 2 - Synchronized Multiplayer Racing',
   });
 });
 
@@ -97,6 +97,10 @@ const io = new Server(server, {
   pingInterval: 10000,
   pingTimeout: 5000,
   transports: ['polling', 'websocket'],
+  connectionStateRecovery: {
+    maxDisconnectionDuration: 2 * 60 * 1000,
+    skipMiddlewares: true,
+  },
 });
 
 setupSocketHandlers(io, roomManager);
