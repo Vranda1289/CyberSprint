@@ -102,9 +102,9 @@ const io = new Server(server, {
 setupSocketHandlers(io, roomManager);
 
 // Start server
-server.listen(PORT, () => {
+server.listen(PORT, '0.0.0.0', () => {
   console.log(`[CyberSprint] Multiplayer server running on port ${PORT}`);
-  console.log('[CyberSprint] CORS origins:', corsOptions);
+  console.log('[CyberSprint] Production frontend:', 'https://cybersprint-sigma.vercel.app');
 });
 
 export { app, server, io, roomManager };
